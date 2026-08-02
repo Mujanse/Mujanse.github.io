@@ -1,1 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mujanse | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(18, 18, 24, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header h3 {
+            color: #a0aec0;
+            font-weight: 400;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .stats-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 0.95rem;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #00dbde;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: rgba(0, 219, 222, 0.1);
+            border: 1px solid rgba(0, 219, 222, 0.3);
+            color: #00dbde;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            color: #cbd5e0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .contact-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Hi, I'm Mujanse 👋</h1>
+            <h3>Coder | Software Developer | Cybersecurity Engineer</h3>
+            <div>
+                <span class="stats-badge">🚀 8 Years Coding</span>
+                <span class="stats-badge">💻 3 Years Software Dev</span>
+                <span class="stats-badge">🛡️ 1 Year Cybersecurity</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>🛠️ Master Tech Stack</h2>
+            <div style="margin-bottom: 15px;">
+                <p style="margin-bottom: 8px; color: #a0aec0;">Languages & Scripting:</p>
+                <div class="tech-grid">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Lua</span>
+                    <span class="tech-tag">Luau</span>
+                    <span class="tech-tag">Bash/Shell</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Software Engineering & Backend:</strong> Node.js, Express, REST APIs, Microservices, Git/GitHub, Docker, CI/CD Pipelines</li>
+                <li><strong>Cybersecurity & Defensive/Offensive:</strong> Vulnerability Assessment, Penetration Testing, Secure Coding Practices, Threat Modeling, Network Security, OWASP Top 10 Mitigation</li>
+                <li><strong>Databases & Infrastructure:</strong> PostgreSQL, MongoDB, Redis, Linux/Unix Administration</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>📂 Featured Work & Demos</h2>
+            <p style="margin-bottom: 15px; color: #cbd5e0;">Check out video showcases, tool deep-dives, and technical breakdowns:</p>
+            <a href="https://www.youtube.com/@Mujanse/featured" class="btn" target="_blank">Watch on YouTube ➔</a>
+        </section>
+
+        <section>
+            <h2>📫 Connect With Me</h2>
+            <div class="contact-box">
+                <p><strong>Discord:</strong> mujansealt</p>
+                <p><strong>Roblox:</strong> MarkussRules</p>
+                <p><strong>Email 1:</strong> markussen24@inbox.lv</p>
+                <p><strong>Email 2:</strong> markussen223@gmail.com</p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
