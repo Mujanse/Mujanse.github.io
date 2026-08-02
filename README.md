@@ -23,12 +23,7 @@ Welcome to my portfolio! I have a strong background in building software and kee
 
 
 ## 📂 Featured Work
-
-### Project Demo
-<video width="100%" controls>
-  <source src="./assets/demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+https://www.youtube.com/@Mujanse/featured -- youtube link
 
 
 📫 **How to reach me:** Discord: mujansealt, /// Roblox: MarkussRules, /// gmail: markussen24@inbox.lv or markussen223@gmail.com
