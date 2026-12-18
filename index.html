@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mujanse | Portfolio</title>
+    <title>Mujanse | Developer & Cybersecurity Portfolio</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -20,7 +24,8 @@
             align-items: center;
             background-color: #050505;
             overflow-x: hidden;
-            padding: 20px;
+            padding: 40px 20px;
+            line-height: 1.6;
         }
 
         /* Interactive Connected Line Background Canvas */
@@ -36,60 +41,163 @@
 
         .container {
             width: 100%;
-            max-width: 900px;
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(12px);
+            max-width: 960px;
+            background: rgba(10, 10, 10, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+            border-radius: 16px;
+            padding: 45px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
             z-index: 1;
+        }
+
+        /* Status & Header */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #34d399;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
 
         header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 2.8rem;
+            margin-bottom: 8px;
             color: #ffffff;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
         }
 
         header h3 {
             color: #9ca3af;
             font-weight: 400;
             font-size: 1.1rem;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
+            margin-bottom: 22px;
+            letter-spacing: 0.3px;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
         }
 
         .stats-badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.12);
             padding: 8px 16px;
-            border-radius: 6px;
-            margin: 5px;
-            font-size: 0.9rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
             color: #e5e7eb;
+            font-weight: 500;
         }
 
+        /* Sections */
         section {
-            margin-bottom: 30px;
+            margin-bottom: 38px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
         }
 
         section h2 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-size: 1.15rem;
+            margin-bottom: 18px;
             color: #ffffff;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 8px;
+            padding-bottom: 10px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .about-text {
+            color: #d1d5db;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        /* Grid Cards for Capabilities & Specialties */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .card h4 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: #9ca3af;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        /* Tech Stack */
+        .tech-group {
+            margin-bottom: 18px;
+        }
+
+        .tech-label {
+            margin-bottom: 8px;
+            color: #9ca3af;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 600;
         }
 
         .tech-grid {
@@ -100,38 +208,41 @@
 
         .tech-tag {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: #f3f4f6;
             padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 0.85rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
             font-weight: 500;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        ul {
-            list-style-type: none;
-            padding-left: 0;
+        .tech-tag:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        ul li {
-            margin-bottom: 8px;
-            color: #9ca3af;
-            font-size: 0.95rem;
-        }
-
-        ul li strong {
-            color: #e5e7eb;
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background: #ffffff;
             color: #050505;
             padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 0.92rem;
             transition: background 0.2s ease, transform 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
         }
 
         .btn:hover {
@@ -139,13 +250,97 @@
             transform: translateY(-2px);
         }
 
-        .contact-box {
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 15px;
-            border-radius: 6px;
-            font-family: monospace;
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: #f3f4f6;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        /* Contact Grid with Copy to Clipboard */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .contact-item {
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
             color: #d1d5db;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-meta {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .contact-label {
+            font-size: 0.72rem;
+            color: #9ca3af;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-value {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #f3f4f6;
+        }
+
+        .copy-hint {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 3px 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-left: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .contact-item.copied .copy-hint {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            header h1 {
+                font-size: 2.1rem;
+            }
         }
     </style>
 </head>
@@ -156,19 +351,61 @@
 
     <div class="container">
         <header>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Open for Projects & Collabs
+            </div>
             <h1>Hi, I'm Mujanse 👋</h1>
-            <h3>Coder | Software Developer | Cybersecurity Engineer</h3>
-            <div>
-                <span class="stats-badge">🚀 8 Years Coding</span>
+            <h3>Software Developer | Systems & Automation | Cybersecurity Engineer</h3>
+            <div class="stats-row">
+                <span class="stats-badge">🚀 7 Years Coding</span>
                 <span class="stats-badge">💻 3 Years Software Dev</span>
                 <span class="stats-badge">🛡️ 1 Year Cybersecurity</span>
+                <span class="stats-badge">⚡ Full-Stack & Scripting</span>
             </div>
         </header>
 
         <section>
+            <h2>👤 About Me</h2>
+            <p class="about-text">
+                I'm a developer and security enthusiast with <strong>7 years of hands-on coding experience</strong> building fast, reliable, and secure software. From architecting backend APIs and automating complex workflows to developing Luau game systems and auditing applications for vulnerabilities, I enjoy turning tough technical problems into clean, working tools.
+            </p>
+        </section>
+
+        <section>
+            <h2>⚡ What I Can Do</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>⚙️ Backend & API Engineering</h4>
+                    <p>Design and build scalable REST APIs, microservices, authentication systems, and real-time servers using Node.js, Express, Python, and SQL/NoSQL databases.</p>
+                </div>
+                <div class="card">
+                    <h4>🛡️ Cybersecurity & Auditing</h4>
+                    <p>Vulnerability assessments, penetration testing, threat modeling, OWASP Top 10 mitigation, and hardening web/network infrastructure against common exploits.</p>
+                </div>
+                <div class="card">
+                    <h4>🤖 Automation & Tooling</h4>
+                    <p>Custom CLI utilities, web scrapers, Discord bots, DevOps/CI-CD pipelines, and Bash/Python scripts that eliminate repetitive tasks and boost productivity.</p>
+                </div>
+                <div class="card">
+                    <h4>🎮 Game Systems & Scripting</h4>
+                    <p>Advanced Lua/Luau architecture, client-server replication, anti-exploit validation, custom physics, and performance optimization for Roblox experiences.</p>
+                </div>
+                <div class="card">
+                    <h4>🚀 Performance & Debugging</h4>
+                    <p>Profiling C++, JS, and Python codebases, tracking down memory leaks or race conditions, refactoring legacy code, and optimizing database queries.</p>
+                </div>
+                <div class="card">
+                    <h4>🖥️ Linux & Infrastructure</h4>
+                    <p>Containerizing apps with Docker, configuring reverse proxies, managing Linux/Unix servers, caching with Redis, and setting up automated deployments.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
             <h2>🛠️ Master Tech Stack</h2>
-            <div style="margin-bottom: 15px;">
-                <p style="margin-bottom: 8px; color: #9ca3af; font-size: 0.9rem;">Languages & Scripting:</p>
+            <div class="tech-group">
+                <div class="tech-label">Languages & Scripting</div>
                 <div class="tech-grid">
                     <span class="tech-tag">Python</span>
                     <span class="tech-tag">JavaScript</span>
@@ -176,54 +413,150 @@
                     <span class="tech-tag">C++</span>
                     <span class="tech-tag">Lua</span>
                     <span class="tech-tag">Luau</span>
-                    <span class="tech-tag">Bash/Shell</span>
+                    <span class="tech-tag">Bash / Shell</span>
                     <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">HTML / CSS</span>
                 </div>
             </div>
-            <ul>
-                <li><strong>Software Engineering & Backend:</strong> Node.js, Express, REST APIs, Microservices, Git/GitHub, Docker, CI/CD Pipelines</li>
-                <li><strong>Cybersecurity & Defensive/Offensive:</strong> Vulnerability Assessment, Penetration Testing, Secure Coding Practices, Threat Modeling, Network Security, OWASP Top 10 Mitigation</li>
-                <li><strong>Databases & Infrastructure:</strong> PostgreSQL, MongoDB, Redis, Linux/Unix Administration</li>
-            </ul>
+
+            <div class="tech-group">
+                <div class="tech-label">Frameworks, Backend & DevOps</div>
+                <div class="tech-grid">
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">REST APIs</span>
+                    <span class="tech-tag">WebSockets</span>
+                    <span class="tech-tag">Microservices</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Git / GitHub</span>
+                    <span class="tech-tag">CI/CD Pipelines</span>
+                </div>
+            </div>
+
+            <div class="tech-group">
+                <div class="tech-label">Databases & Infrastructure</div>
+                <div class="tech-grid">
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">Linux / Unix Admin</span>
+                </div>
+            </div>
+
+            <div class="tech-group">
+                <div class="tech-label">Cybersecurity & Defense</div>
+                <div class="tech-grid">
+                    <span class="tech-tag">Penetration Testing</span>
+                    <span class="tech-tag">Vulnerability Assessment</span>
+                    <span class="tech-tag">OWASP Top 10</span>
+                    <span class="tech-tag">Threat Modeling</span>
+                    <span class="tech-tag">Network Security</span>
+                    <span class="tech-tag">Secure Coding</span>
+                    <span class="tech-tag">Anti-Exploit Design</span>
+                </div>
+            </div>
         </section>
 
         <section>
             <h2>📂 Featured Work & Demos</h2>
-            <p style="margin-bottom: 15px; color: #9ca3af;">Check out video showcases, tool deep-dives, and technical breakdowns:</p>
-            <a href="https://www.youtube.com/@Mujanse/featured" class="btn" target="_blank">Watch on YouTube ➔</a>
+            <p style="margin-bottom: 16px; color: #9ca3af; font-size: 0.95rem;">
+                Check out video showcases, tool deep-dives, coding tutorials, and technical breakdowns on my channel:
+            </p>
+            <div class="btn-group">
+                <a href="https://www.youtube.com/@Mujanse/featured" class="btn" target="_blank" rel="noopener noreferrer">
+                    Watch on YouTube ➔
+                </a>
+                <a href="https://www.roblox.com/search/users?keyword=MarkussRules" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                    Roblox Profile
+                </a>
+            </div>
         </section>
 
         <section>
             <h2>📫 Connect With Me</h2>
-            <div class="contact-box">
-                <p><strong>Discord:</strong> mujansealt</p>
-                <p><strong>Roblox:</strong> MarkussRules</p>
-                <p><strong>Email 1:</strong> markussen24@inbox.lv</p>
-                <p><strong>Email 2:</strong> markussen223@gmail.com</p>
+            <p style="margin-bottom: 12px; color: #9ca3af; font-size: 0.85rem;">Click any card below to copy to clipboard:</p>
+            <div class="contact-grid">
+                <div class="contact-item" onclick="copyText('mujansealt', this)">
+                    <div class="contact-meta">
+                        <span class="contact-label">Discord</span>
+                        <span class="contact-value">mujansealt</span>
+                    </div>
+                    <span class="copy-hint">Copy</span>
+                </div>
+                <div class="contact-item" onclick="copyText('MarkussRules', this)">
+                    <div class="contact-meta">
+                        <span class="contact-label">Roblox</span>
+                        <span class="contact-value">MarkussRules</span>
+                    </div>
+                    <span class="copy-hint">Copy</span>
+                </div>
+                <div class="contact-item" onclick="copyText('markussen24@inbox.lv', this)">
+                    <div class="contact-meta">
+                        <span class="contact-label">Email 1</span>
+                        <span class="contact-value">markussen24@inbox.lv</span>
+                    </div>
+                    <span class="copy-hint">Copy</span>
+                </div>
+                <div class="contact-item" onclick="copyText('markussen223@gmail.com', this)">
+                    <div class="contact-meta">
+                        <span class="contact-label">Email 2</span>
+                        <span class="contact-value">markussen223@gmail.com</span>
+                    </div>
+                    <span class="copy-hint">Copy</span>
+                </div>
             </div>
         </section>
+
+        <footer>
+            &copy; <span id="year"></span> Mujanse. Built with clean HTML, CSS & Canvas JS.
+        </footer>
     </div>
 
-    <!-- Script for Connected Node Lines Animation -->
+    <!-- Script for Interactive Connected Node Lines Animation & Utilities -->
     <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function copyText(text, el) {
+            navigator.clipboard.writeText(text).then(() => {
+                const hint = el.querySelector('.copy-hint');
+                el.classList.add('copied');
+                hint.textContent = 'Copied!';
+                setTimeout(() => {
+                    el.classList.remove('copied');
+                    hint.textContent = 'Copy';
+                }, 1500);
+            });
+        }
+
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
 
         let particlesArray;
+        const mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            initParticles();
         }
         window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
         class Particle {
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.6;
-                this.vy = (Math.random() - 0.5) * 0.6;
+                this.vx = (Math.random() - 0.5) * 0.55;
+                this.vy = (Math.random() - 0.5) * 0.55;
                 this.size = Math.random() * 1.5 + 1;
             }
             update() {
@@ -233,7 +566,7 @@
                 if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
             }
             draw() {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -242,7 +575,7 @@
 
         function initParticles() {
             particlesArray = [];
-            let numberOfParticles = (canvas.width * canvas.height) / 12000;
+            let numberOfParticles = Math.min(110, (canvas.width * canvas.height) / 13000);
             for (let i = 0; i < numberOfParticles; i++) {
                 particlesArray.push(new Particle());
             }
@@ -254,13 +587,29 @@
                 particlesArray[i].update();
                 particlesArray[i].draw();
 
-                for (let j = i; j < particlesArray.length; j++) {
+                // Connect particles to mouse cursor
+                if (mouse.x !== null && mouse.y !== null) {
+                    let mdx = particlesArray[i].x - mouse.x;
+                    let mdy = particlesArray[i].y - mouse.y;
+                    let mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+                    if (mDist < mouse.radius) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 * (1 - mDist / mouse.radius)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect nearby particles
+                for (let j = i + 1; j < particlesArray.length; j++) {
                     let dx = particlesArray[i].x - particlesArray[j].x;
                     let dy = particlesArray[i].y - particlesArray[j].y;
                     let distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < 110) {
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - distance / 110)})`;
+                    if (distance < 115) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - distance / 115)})`;
                         ctx.lineWidth = 0.8;
                         ctx.beginPath();
                         ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
@@ -272,7 +621,7 @@
             requestAnimationFrame(animate);
         }
 
-        initParticles();
+        resizeCanvas();
         animate();
     </script>
 </body>
